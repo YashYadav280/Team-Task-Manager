@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="form-section">
+        <h1>Register for Task Manager</h1>
+        <form id="register-form" action="#" method="POST" autocomplete="on">
+            <label for="username"><b>Username</b></label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required minlength="3" maxlength="20">
+   
+            <label for="email"><b>email</b></label>
+            <input type="email" id="email"  name="email" placeholder="Enter your email" required>
+     
+            <label for="password"><b>Password</b></label>
+            <input type="password" id="password" name="password" placeholder="Create a password" required minlength="6">
+
+            <label for="role"><b>Register as</b></label>
+            <select id="role" name="role" required>
+                <option value="member">Employee</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <button type="submit"><b>Register </b></button>
+        </form>
+
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

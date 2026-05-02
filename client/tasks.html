@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Dashboard</title>
+
+    <link rel="stylesheet" href="task.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="brand">
+            <img src="logo.jpg" alt="Logo" class="logo">
+            <h1 class="header-title">Team Task Manager</h1>
+        </div>
+        <button id="signout-btn" type="button">Sign out</button>
+    </header>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+            <h2 class="panel-title">Recent Tasks</h2>
+
+            <button id="sort-tasks-btn">Sort Tasks</button>
+
+            <ul class="task-list" id="recent-tasks"></ul>
+
+            <!-- Chart -->
+            <div class="statistics">
+                <h3>Task Statistics</h3>
+                <canvas id="taskChart"></canvas>
+            </div>
+        </div>
+
+        <!-- MIDDLE PANEL -->
+        <div class="middle-panel">
+
+            <!-- PROJECT SECTION -->
+            <h2>Projects</h2>
+
+            <label>Select Project</label>
+            <select id="project-select"></select>
+
+            <br><br>
+
+            <input type="text" id="project-name" placeholder="Enter new project name">
+            <button onclick="createProject()">Create Project</button>
+
+            <hr style="margin:20px 0;">
+
+            <!-- TASK FORM -->
+            <h2>Add New Task</h2>
+
+            <form id="task-form">
+                <label>Task Title</label>
+                <input type="text" id="task-title" required placeholder="Enter task">
+
+                <label>Priority</label>
+                <select id="task-priority" required>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+                <label>Due Date</label>
+                <input type="date" id="task-date" required>
+
+                <button type="submit">Add Task</button>
+            </form>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right-panel">
+            <h2>Calendar</h2>
+            <div class="calendar">
+                <iframe 
+                    src="https://calendar.google.com/calendar/embed?src=en.indian%23holiday%40group.v.calendar.google.com&ctz=Asia%2FCalcutta"
+                    width="100%" height="250" frameborder="0" scrolling="no">
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JS -->
+    <script src="tasks.js"></script>
+
+</body>
+</html>
